@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a16">
+<!-- meta:start -->
+<title data-en="Christmas Eve in New York | Free 3D Multiplayer Photo Game">纽约圣诞夜｜在线逛洛克菲勒圣诞树，和朋友拍 3D 合影</title>
+<link rel="canonical" href="https://new-york-christmas-eve.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://new-york-christmas-eve.vercel.app/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://new-york-christmas-eve.vercel.app/zh/">
+<link rel="alternate" hreflang="x-default" href="https://new-york-christmas-eve.vercel.app/">
+<meta name="description" content="在手机或电脑上体验纽约圣诞夜。换上冬装，邀请异地的朋友一起逛洛克菲勒中心，在九个机位摆姿势、拍合影，把昵称印上圣诞明信片。">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="纽约圣诞夜">
+<meta property="og:title" content="纽约圣诞夜｜在线逛洛克菲勒圣诞树，和朋友拍 3D 合影">
+<meta property="og:description" content="在手机或电脑上体验纽约圣诞夜。换上冬装，邀请异地的朋友一起逛洛克菲勒中心，在九个机位摆姿势、拍合影，把昵称印上圣诞明信片。">
+<meta property="og:url" content="https://new-york-christmas-eve.vercel.app/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://new-york-christmas-eve.vercel.app/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="纽约洛克菲勒中心圣诞树夜景">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Christmas Eve in New York | Free 3D Multiplayer Photo Game">
+<meta name="twitter:description" content="Dress up, invite friends and walk through a snowy 3D Rockefeller Center. Pose at nine photo spots and save a Christmas postcard together in your browser.">
+<meta name="twitter:image" content="https://new-york-christmas-eve.vercel.app/assets/preview-en.jpg">
+<meta name="twitter:image:alt" content="The Rockefeller Center Christmas tree at night">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://new-york-christmas-eve.vercel.app/#site","url":"https://new-york-christmas-eve.vercel.app/","name":"Christmas Eve in New York","alternateName":"纽约圣诞夜","inLanguage":["en","zh-Hans"]},{"@type":"WebPage","@id":"https://new-york-christmas-eve.vercel.app/#page","url":"https://new-york-christmas-eve.vercel.app/","name":"纽约圣诞夜｜在线逛洛克菲勒圣诞树，和朋友拍 3D 合影","description":"在手机或电脑上体验纽约圣诞夜。换上冬装，邀请异地的朋友一起逛洛克菲勒中心，在九个机位摆姿势、拍合影，把昵称印上圣诞明信片。","inLanguage":["en","zh-Hans"],"isPartOf":{"@id":"https://new-york-christmas-eve.vercel.app/#site"},"mainEntity":{"@id":"https://new-york-christmas-eve.vercel.app/zh/#game"}},{"@type":"VideoGame","@id":"https://new-york-christmas-eve.vercel.app/zh/#game","name":"纽约圣诞夜","url":"https://new-york-christmas-eve.vercel.app/zh/","description":"在手机或电脑上体验纽约圣诞夜。换上冬装，邀请异地的朋友一起逛洛克菲勒中心，在九个机位摆姿势、拍合影，把昵称印上圣诞明信片。","inLanguage":"zh-Hans","image":"https://new-york-christmas-eve.vercel.app/assets/preview.jpg","isAccessibleForFree":true,"playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"JavaScript, WebGL 2","offers":{"@type":"Offer","price":0,"priceCurrency":"USD","url":"https://new-york-christmas-eve.vercel.app/zh/"}}]}</script>
+<!-- meta:end -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><path d=%22M8 1l5 12H3z%22 fill=%22%23e7b65c%22/></svg>">
+<script src="src/lang-boot.js"></script>
+<link rel="stylesheet" href="src/style.css">
+<link rel="author" href="credits.html" title="摄影与授权">
+</head>
+<body>
+<noscript><style>#veil, #scene, #dress, #help, #flash { display:none }body{overflow:auto;padding:2rem;color:#fff1d6}a{color:#f0cf95}</style>
+  <strong data-en="Christmas Eve in New York">纽约圣诞夜</strong>
+  <p data-en="Enable JavaScript and WebGL 2 to enter the 3D plaza. You can still read the games and see sample postcards.">请开启 JavaScript 并使用支持 WebGL 2 的浏览器进入广场。你仍可以浏览玩法和明信片样片。</p>
+  <a href="/zh/virtual-christmas-games/" data-en="Virtual Christmas games" data-en-attr="href=/virtual-christmas-games/">多人圣诞游戏</a> · <a href="/zh/christmas-games-for-couples/" data-en="Christmas games for couples" data-en-attr="href=/christmas-games-for-couples/">情侣圣诞游戏</a>
+</noscript>
+<canvas id="scene" aria-label="纽约洛克菲勒中心圣诞树夜景" data-en-attr="aria-label=The Rockefeller Center Christmas tree at night"></canvas>
+<div id="veil"><p data-en="The lights are about to come on">灯就要亮了</p><i aria-hidden="true"></i></div>
+<script>
+translate(); // the waiting screen now, the rest at the end of the page
+// the models are by far the biggest download: start at once, behind the code, and show how far along they are (the first half of the bar; src/main.js fills the rest)
+window.models = (async () => {
+  const r = await fetch('assets/figures.bin.gz', { priority: 'low' }); if (!r.ok) throw new Error('models ' + r.status);
+  const size = +r.headers.get('content-length'), bar = document.querySelector('#veil i'); if (!size || !r.body || r.headers.get('content-encoding')) return r.arrayBuffer();
+  const got = [], rd = r.body.getReader(); let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got.push(value); n += value.length; bar.style.setProperty('--p', 0.5 * Math.min(1, n / size)); }
+  document.querySelector('#veil p').textContent = EN ? 'Turning on the lights. The first visit takes a little longer' : '正在点亮灯光，第一次会久一些';
+  return new Blob(got).arrayBuffer();
+})(); window.models.catch(() => {});
+</script>
+
+<details id="help">
+  <summary><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M10 5C8 3 5 3 1.5 4v12c3.5-1 6.5-1 8.5 1 2-2 5-2 8.5-1V4c-3.5-1-6.5-1-8.5 1v12"/></svg><span data-en="How to play">玩法</span></summary>
+  <div>
+    <p data-en="Choose an outfit and enter the plaza. Tap the ground to walk, or drag to look around.">换好装走进广场。轻点地面走动，拖动画面看看四周。</p>
+    <p data-en="Tap Invite to share your link. Pick the same photo spot as your friends. Check the names before the three-second countdown. Each public group fits up to five.">点「邀请朋友」分享链接，大家选同一个机位。公共机位每组最多五人，确认昵称后按快门，三秒后拍照。</p>
+    <nav aria-label="游戏指南" data-en-attr="aria-label=Play guides">
+      <a href="/zh/virtual-christmas-games/" data-en="Virtual Christmas games" data-en-attr="href=/virtual-christmas-games/" target="_blank" rel="noopener noreferrer">多人圣诞游戏</a>
+      <a href="/zh/christmas-games-for-couples/" data-en="Christmas games for couples" data-en-attr="href=/christmas-games-for-couples/" target="_blank" rel="noopener noreferrer">情侣圣诞游戏</a>
+    </nav>
+  </div>
+</details>
+
+<section id="dress" aria-label="装扮角色" data-en-attr="aria-label=Dress your character">
+  <header><h1 data-en="Christmas Eve in New York">纽约圣诞夜</h1><p data-en="Rockefeller Center, 2026. Meet your friends under the tree.">2026 · 洛克菲勒中心，和朋友在树下合影。</p><button type="button" id="lang" data-en="中文" lang="en" data-en-attr="lang=zh-CN">English</button></header>
+  <label class="name"><span data-en="Name">昵称</span><input id="name" maxlength="12" autocomplete="off" placeholder="印在明信片上" data-en-attr="placeholder=Goes on your postcard"></label>
+  <div class="tabs" role="group" aria-label="装扮类别" data-en-attr="aria-label=What to change"></div>
+  <div class="options"></div>
+  <footer><button type="button" id="shuffle" data-en="Surprise me">随机换一套</button><button type="button" id="enter" class="primary" data-en="Enter the plaza">走进广场</button></footer>
+</section>
+
+<button id="explore" type="button" aria-controls="sights">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7z"/><path d="M10 10l4 4"/></svg><span data-en="Views">观景</span>
+</button>
+<button id="light" type="button">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5 6.5 13h3L5 19.5h14L14.500 13h3z"/><path d="M12 1.500v1.500M12 19.500V23M7.500 3l1 1M16.500 3l-1 1" stroke-linecap="round"/></svg><span data-en="Light the tree">亮灯仪式</span>
+</button>
+<b id="countdown" aria-live="assertive"></b>
+<button id="skip" type="button" data-en="Skip">跳过</button>
+<section id="sights" aria-label="广场观景" data-en-attr="aria-label=Views" inert>
+  <button id="walk-back" type="button" data-en="Back to plaza">返回广场</button>
+  <button id="shoot-here" class="primary" type="button" data-en="Photo">去拍照</button>
+  <div class="view-details">
+    <button id="sight-show" hidden type="button"></button>
+    <button id="sight-detail" hidden type="button"></button>
+  </div>
+  <a hidden id="portal-credit" href="credits.html" target="_blank" rel="noopener" title="正门浮雕摄影与授权" data-en="Relief photo © Tony Hisgett · CC BY 2.0" data-en-attr="title=Entrance relief photo credits">浮雕摄影 © Tony Hisgett · CC BY 2.0</a>
+  <div class="view-switch">
+    <button id="sight-prev" type="button" aria-label="上一景" data-en-attr="aria-label=Previous view">‹</button>
+    <div role="status"><small></small><strong></strong></div>
+    <button id="sight-next" type="button" aria-label="下一景" data-en-attr="aria-label=Next view">›</button>
+  </div>
+</section>
+<p id="hint" role="status"></p>
+<div id="top"><button type="button" id="crowd" hidden></button><button type="button" id="bring" class="primary" hidden data-en="Invite">邀请朋友</button></div>
+<div id="toast" role="status" inert></div>
+<div id="who" hidden role="group" aria-label="和这位游客互动" data-en-attr="aria-label=This visitor"><b></b><button type="button" id="hello" data-en="Wave">挥手</button><button type="button" id="invite" class="primary" data-en="Photo together">邀请合照</button><button type="button" id="mute" data-en="Hide">隐藏</button></div>
+<nav id="walk" aria-label="广场操作" data-en-attr="aria-label=Plaza controls">
+  <div id="emotes" hidden></div>
+  <button type="button" id="change" data-en="Outfit">换装</button>
+  <button type="button" id="emote" aria-expanded="false" data-en="Moves">动作</button>
+  <button type="button" id="camera" class="primary" data-en="Take a photo">在这里拍照</button>
+  <button type="button" id="snow" aria-pressed="false" data-en="Snow">下雪</button>
+  <button type="button" id="music" aria-pressed="true" data-en="Music">音乐</button>
+</nav>
+
+<section id="photo" aria-label="拍照" data-en-attr="aria-label=Photo">
+  <div id="frame"><b id="count" aria-live="assertive"></b></div>
+  <button type="button" id="leave" data-en="Back">返回广场</button>
+  <p id="with" role="status"></p><button type="button" id="bring2" hidden data-en="Invite friends">邀请朋友</button>
+  <div class="controls">
+    <div class="row" id="spots" role="group" aria-label="拍照点" data-en-attr="aria-label=Photo spots"></div>
+    <div class="row" id="poses" role="group" aria-label="姿势" data-en-attr="aria-label=Poses"></div>
+    <div class="row" id="dials" role="group" aria-label="调整镜头" data-en-attr="aria-label=Camera"></div>
+    <div class="row last"><button type="button" id="body" data-en="Turn">转身</button><button type="button" id="reset" data-en="Reset">重置</button><button type="button" id="turn" data-en="Portrait">切换竖版</button><button type="button" id="shutter" class="primary" data-en="Photo in 3s">3 秒后拍照</button></div>
+  </div>
+</section>
+<div id="flash"></div>
+
+<dialog id="party" aria-label="邀请朋友" data-en-attr="aria-label=Invite friends">
+  <img alt="你在圣诞树下的邀请卡，附有二维码" data-en-attr="alt=Your invitation: you under the tree, with a QR code">
+  <p role="status"></p>
+  <div class="row"><button type="button" id="send" class="primary"></button><a id="save-card" download="纽约圣诞夜邀请卡.jpg" data-en="Save picture" data-en-attr="download=christmas-eve-invitation.jpg">保存图片</a></div>
+  <button type="button" id="party-close" aria-label="关闭" data-en-attr="aria-label=Close">✕</button>
+</dialog>
+
+<dialog id="card" aria-label="你的明信片" data-en-attr="aria-label=Your postcard">
+  <img alt="你的纽约圣诞夜明信片" data-en-attr="alt=Your postcard from Christmas Eve in New York">
+  <p class="tip"></p>
+  <div class="row"><button type="button" id="again" data-en="Retake">再拍一张</button><button type="button" id="share" data-en="Share">分享</button><a id="save" class="primary" download data-en="Download">下载明信片</a></div>
+</dialog>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+<script>
+translate();
+const playHelp = document.getElementById('help');
+document.addEventListener('pointerdown', e => { if (playHelp.open && !playHelp.contains(e.target)) playHelp.open = false; });
+playHelp.addEventListener('keydown', e => { if (e.key === 'Escape') { playHelp.open = false; playHelp.querySelector('summary').focus(); } });
+playHelp.addEventListener('focusout', e => { if (e.relatedTarget && !playHelp.contains(e.relatedTarget)) playHelp.open = false; });
+</script>
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="src/lang.js">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/addons/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="vendor/addons/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="vendor/addons/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="vendor/addons/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="vendor/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="vendor/addons/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="vendor/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="vendor/addons/objects/Reflector.js">
+<link rel="modulepreload" href="src/tower.js">
+<link rel="modulepreload" href="src/entry.js">
+<link rel="modulepreload" href="src/windows.js">
+<link rel="modulepreload" href="src/rink.js">
+<link rel="modulepreload" href="src/views.js">
+<link rel="modulepreload" href="src/season.js">
+<link rel="modulepreload" href="src/avatar.js">
+<link rel="modulepreload" href="src/bang.js">
+<link rel="modulepreload" href="src/ceremony.js">
+<link rel="modulepreload" href="src/city.js">
+<link rel="modulepreload" href="src/cloth.js">
+<link rel="modulepreload" href="src/config.js">
+<link rel="modulepreload" href="src/details.js">
+<link rel="modulepreload" href="src/figures.js">
+<link rel="modulepreload" href="src/fireworks.js">
+<link rel="modulepreload" href="src/freecam.js">
+<link rel="modulepreload" href="src/hair.js">
+<link rel="modulepreload" href="src/invite.js">
+<link rel="modulepreload" href="src/music.js">
+<link rel="modulepreload" href="src/net.js">
+<link rel="modulepreload" href="src/others.js">
+<link rel="modulepreload" href="src/people.js">
+<link rel="modulepreload" href="src/photo.js">
+<link rel="modulepreload" href="src/player.js">
+<link rel="modulepreload" href="src/plaza.js">
+<link rel="modulepreload" href="src/qr.js">
+<link rel="modulepreload" href="src/shutter.js">
+<link rel="modulepreload" href="src/tree.js">
+<link rel="modulepreload" href="src/ui.js">
+<link rel="modulepreload" href="src/util.js">
+<link rel="modulepreload" href="src/wechat.js">
+<link rel="modulepreload" href="src/world.js">
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

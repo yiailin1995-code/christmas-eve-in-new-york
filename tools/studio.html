@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>纽约圣诞夜 · 角色预览</title><style>body{margin:0;background:#333}canvas{display:block}</style><canvas id="c"></canvas>
+<script>window.models = fetch("../assets/figures.bin").then(r => r.arrayBuffer());</script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/addons/"}}</script>
+<script type="module">
+/* A neutral light box for checking the figures up close */
+import * as THREE from 'three'; import { Avatar, POSES } from '../src/avatar.js';
+const r = new THREE.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.05, 50); s.background = new THREE.Color(0x3a3d48);
+const e = new THREE.Scene(); e.background = new THREE.Color(0x30323c); for (const [x, y, z, k] of [[4, 3, 4, 8], [-5, 2, 2, 3], [0, 4, -5, 4]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k * .85, k * .7) })); m.position.set(x, y, z); e.add(m); } s.environment = new THREE.PMREMGenerator(r).fromScene(e, .04).texture; s.environmentIntensity = .6;
+const k = new THREE.DirectionalLight(0xffe2c0, 2.6); k.position.set(2, 3, 3); s.add(k); const b = new THREE.DirectionalLight(0x90a0ff, 1.6); b.position.set(-3, 2, -2); s.add(b); s.add(new THREE.HemisphereLight(0x8890b0, 0x403830, .7));
+const list = []; window.S = { THREE, s, c, r, list, Avatar, POSES, add(look, x = 0, ry = 0, act = 'idle', lod = 0) { const a = new Avatar(look); a.root.position.x = x; a.root.rotation.y = ry; a.action = act; a.lod = lod; a.dress(); a.t = 1; s.add(a.root); list.push(a); return a; }, clear() { for (const a of list) s.remove(a.root); list.length = 0; }, shot(p, t, f = 30) { c.position.set(...p); c.lookAt(...t); c.fov = f; c.updateProjectionMatrix(); for (const a of list) { a.update(.01, 0, true); } r.render(s, c); return r.info.render.calls; } };
+S.L = (coat, cc, hat, hc, hair, hh, skin, gl = 'none', gc = '#1b1512', scarf = 'none', sc = '#a8232a') => ({ coat: { style: coat, color: cc }, hat: { style: hat, color: hc }, hair: { style: hair, color: hh }, skin: { color: skin }, glasses: { style: gl, color: gc }, scarf: { style: scarf, color: sc } });
+</script>

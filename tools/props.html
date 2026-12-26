@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>洛克菲勒中心 · 雕塑与道具预览</title><style>body{margin:0;background:#333}canvas{display:block}</style><canvas id="c"></canvas>
+<script>window.models = fetch("../assets/figures.bin").then(r => r.arrayBuffer());</script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { part } from '../src/figures.js'; import { fabric } from '../src/cloth.js';
+const r = new THREE.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping;
+const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, .05, 90); s.background = new THREE.Color(0x2a2d38);
+const e = new THREE.Scene(); e.background = new THREE.Color(0x1a1c26); for (const [x, y, z, k] of [[4, 3, 4, 14], [-5, 2, 2, 5], [0, 5, -4, 4]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k * .85, k * .7) })); m.position.set(x, y, z); e.add(m); } s.environment = new THREE.PMREMGenerator(r).fromScene(e, .04).texture;
+const k = new THREE.DirectionalLight(0xffe2c0, 2.6); k.position.set(2, 3, 3); s.add(k);
+window.P = { THREE, s, part, show(n, color = 0xffc24d, metal = 1) { const o = new THREE.Mesh(part(n), metal ? fabric('gilt', { color, metalness: 1 }) : new THREE.MeshStandardMaterial({ color, vertexColors: !!part(n).attributes.color, roughness: .7, side: 2 })); s.add(o); return o; }, shot(p, t, f = 30) { c.position.set(...p); c.lookAt(...t); c.fov = f; c.updateProjectionMatrix(); r.render(s, c); } };
+</script>

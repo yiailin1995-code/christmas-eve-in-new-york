@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://new-york-christmas-eve.vercel.app/sitemap.xml
