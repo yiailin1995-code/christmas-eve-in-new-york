@@ -204,7 +204,7 @@ const net = new Net({
 });
 function greet(o) { me.stop(); me.ry = Math.atan2(o.w.x - me.x, o.w.z - me.z); me.avatar.action = 'wave'; me.avatar.t = 0; net.touch(); net.send('hi', { to: o.id }); }
 // Leave the invitation language to the recipient. Paths such as /en/ pin only the guide visitor.
-function inviteLink() { const u = new URL('/', location.href); u.search = ''; u.hash = ''; if (net.room) { u.searchParams.set('plaza', net.room); u.searchParams.set('with', net.id); } return u.href; }
+function inviteLink() { const u = new URL('..', import.meta.url); u.search = ''; u.hash = ''; if (net.room) { u.searchParams.set('plaza', net.room); u.searchParams.set('with', net.id); } return u.href; }
 const standHere = () => { home = [me.x, me.z]; me.stop(); };
 function openFree() { if (mode === 'photo') return; standHere(); free = true; mine.reset(follow.yaw); if (me.avatar.action === 'idle') me.avatar.action = 'peace'; turn(); ui.photo('free', me.avatar.action); setMode('photo', 1.1); }
 function joinPhoto(id) { if (mode === 'photo') return; standHere(); free = false; spot = SPOTS.find(s => s.id === id); me.avatar.action = 'wave'; ui.photo(id, 'wave'); setMode('photo'); }

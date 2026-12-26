@@ -1,6 +1,6 @@
 # Christmas Eve in New York
 
-[简体中文](README.zh.md) · **[Open the live site](https://new-york-christmas-eve.vercel.app)**
+[简体中文](README.zh.md) · **[Open the live site](https://new-york-christmas-eve.vercel.app)** (multiplayer) · [GitHub Pages version](https://yiailin1995-code.github.io/christmas-eve-in-new-york/) (single player)
 
 ![The Rockefeller Center Christmas tree at night, rebuilt in 3D](assets/preview-en.jpg)
 
@@ -32,7 +32,7 @@ A plaza holds 16 people and a new one opens when it is full. Names, outfits and 
 
 ## Put it online
 
-Upload the folder to any static host, at the root of a domain. The language pages and invitation links use root paths, so a subfolder such as `username.github.io/project/` needs changes first.
+Upload the folder to any static host, at the root of a domain or in a subfolder. GitHub Pages works as is: in your fork, open Settings → Pages and deploy from the `main` branch.
 
 Page addresses for search engines and link previews point to the live site above. To use your own, change `origin` in `tools/site.mjs`, then run:
 

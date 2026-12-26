@@ -10,6 +10,13 @@ const esc = t => t.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('
 const json = o => JSON.stringify(o).replaceAll('<','\\u003c');
 const write=(file,s)=>{
   s=s.trimEnd()+'\n';
+  // Root links become relative, so the site also works in a subfolder. A page with <base> resolves them from there.
+  if(file.endsWith('.html')) {
+    const up='../'.repeat(file.split('/').length-1);
+    s=s.replace('<base href="/">','<base href="'+up+'">');
+    const from=s.includes('<base ')?'':up;
+    s=s.replace(/ (href|src)="\/(?!\/)([^"]*)"/g,(_,k,to)=>' '+k+'="'+(from+to||'./')+'"').replace(/(data-en-attr="(?:[^"]*\|)?href=)\//g,(_,k)=>k+from);
+  }
   if(check) {
     if(readFileSync(file,'utf8')!==s) throw new Error(file+' is stale. Run node tools/site.mjs');
   } else {mkdirSync(dirname(file),{recursive:true});writeFileSync(file,s)}

@@ -1,6 +1,6 @@
 # 纽约圣诞夜
 
-[English](README.md) · **[打开正式网站](https://new-york-christmas-eve.vercel.app)**
+[English](README.md) · **[打开正式网站](https://new-york-christmas-eve.vercel.app)**（多人） · [GitHub Pages 版](https://yiailin1995-code.github.io/christmas-eve-in-new-york/)（单人）
 
 ![三维还原的洛克菲勒中心圣诞树夜景](assets/preview.jpg)
 
@@ -32,7 +32,7 @@ python3 -m http.server 5199 --bind 127.0.0.1
 
 ## 放到网上
 
-把整个文件夹上传到任意静态网站服务，并放在域名的根目录。语言页面和邀请链接使用根路径，如果要放在 `用户名.github.io/项目名/` 这类子目录，需要先修改代码。
+把整个文件夹上传到任意静态网站服务，放在域名根目录或子目录都可以。也可以直接用 GitHub Pages：在你的副本里打开 Settings → Pages，选择从 `main` 分支发布。
 
 搜索引擎和链接预览使用的网址目前指向上面的正式网站。要换成自己的，请修改 `tools/site.mjs` 里的 `origin`，再执行：
 

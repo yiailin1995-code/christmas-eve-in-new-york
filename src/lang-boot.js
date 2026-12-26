@@ -3,11 +3,11 @@
    In HTML, data-en holds the English text and data-en-attr holds attributes ("title=…|alt=…"); in modules use L() from lang.js. */
 (() => {
   const asked = new URLSearchParams(location.search).get('lang'), ok = v => v === 'en' || v === 'zh';
-  const route = document.documentElement.dataset.edition;
+  const route = document.documentElement.dataset.edition, root = new URL('..', document.currentScript.src).pathname; // the site may live in a subfolder
   // A language-specific static page already contains the selected UI and metadata.
   if (ok(route) && ok(asked) && asked !== route) {
     const dest = new URL(location.href);
-    dest.pathname = '/' + asked + '/';
+    dest.pathname = root + asked + '/';
     location.replace(dest);
   }
   let kept = null; try { if (ok(asked)) localStorage.setItem('tree-lang', asked); kept = localStorage.getItem('tree-lang'); } catch { /* private mode */ }
@@ -22,7 +22,7 @@
   };
   window.switchLang = () => {
     const u = new URL(location.href), next = window.EN ? 'zh' : 'en';
-    if (ok(route)) u.pathname = '/' + next + '/';
+    if (ok(route)) u.pathname = root + next + '/';
     u.searchParams.set('lang', next);
     location.replace(u);
   };

@@ -24,6 +24,7 @@ for(const [url,page] of html) {
   assert.ok(page.includes('rel="canonical" href="'+url+'"'),url);
   assert.ok(page.includes('property="og:url" content="'+url+'"'),url);
   assert.ok(!page.includes('noindex'),url);
+  assert.ok(!/(?: (?:href|src)="|\bhref=)\//.test(page),url+' has a link that only works at the root of a domain');
   const langs=tags(page);
   assert.deepEqual(Object.keys(langs).sort(),['en','x-default','zh-Hans']);
   assert.ok(Object.values(langs).includes(url),url);
@@ -38,7 +39,7 @@ for(const [url,page] of html) {
   const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,url);
   for(const [,ref] of page.matchAll(/(?:\s(?:src|href)|(?:property="og:image"|name="twitter:image") content)="([^"]+)"/g)) {
-    const asset=new URL(ref,page.includes('<base href="/">')?origin:url);
+    const asset=new URL(ref,new URL(page.match(/<base href="([^"]+)">/)?.[1]??'',url));
     if(asset.origin!==origin)continue;
     if(asset.hash)assert.ok(ids.includes(asset.hash.slice(1)),ref);
     const target=asset.pathname.slice(1);
@@ -54,7 +55,7 @@ for(const [url,page] of html) {
       assert.ok(ids.includes(new URL(item.url).hash.slice(1)),item.url);
       assert.ok(page.includes('<p>'+item.description+'</p>'),item.name);
     }
-    assert.ok(page.includes('class="cta" href="'+(url===langs.en?'/en/':'/zh/')+'"'),url);
+    assert.ok(page.includes('class="cta" href="'+(url===langs.en?'../en/':'../../zh/')+'"'),url);
     if(url===langs.en) {
       const keyword=new URL(url).pathname.slice(1,-1).replaceAll('-',' ');
       for(const tag of ['title','h1']) {
